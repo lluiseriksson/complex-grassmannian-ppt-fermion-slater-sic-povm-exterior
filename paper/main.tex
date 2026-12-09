@@ -1,0 +1,458 @@
+\documentclass[11pt,a4paper]{article}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{enumitem}
+\usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Open Problem}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Gr}{\operatorname{Gr}}
+\newcommand{\U}{\mathrm{U}}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Herm}{\mathrm{Herm}}
+\newcommand{\Sym}{\mathrm{Sym}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\ket}[1]{\lvert #1 \rangle}
+\newcommand{\bra}[1]{\langle #1 \rvert}
+\newcommand{\braket}[2]{\langle #1, #2 \rangle}
+\newcommand{\ketbra}[2]{\lvert #1 \rangle\langle #2 \rvert}
+
+\title{\textbf{Complex John--Barthe Whitening, Partial-Transpose Bell Deflation for Fermionic Slater Entropy and SIC-POVMs, and Double-Hadamard QFT Optimality on $\Lambda^k(\mathrm{U}(m))$}}
+
+\author{Lluis Eriksson\\[4pt]
+\small\textit{Independent Researcher}\\[-1pt]
+\footnotesize\url{https://github.com/lluiseriksson/complex-grassmannian-ppt-fermion-slater-sic-povm-exterior}}
+
+\date{December 9, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a self-contained geometric, quantum-informational, and spectral theory for the $\ell_4^4$ inverse participation ratio (IPR) $\|u_1 \wedge \dots \wedge u_k\|_4^4 = \sum_{|I|=k}|\det(U_I)|^4$ on complex Grassmannians $\Gr(k,\C^m)$---equivalently, the collision probability and $2$-R\'enyi entropy $H_2(\ket{\Psi_U}) = -\log_2 \|u_1 \wedge \dots \wedge u_k\|_4^4$ of $k$-fermion Slater determinants---and for the $k$-th exterior power $\Lambda^k(\U(m))$ of the unitary group. First, we prove a universal complex $\SL(k,\C)$ John--Barthe whitening reduction lowering $\|u_1 \wedge \dots \wedge u_k\|_4^4$ to the complex Sylvester--Busemann $L^4$ determinant moment over isotropic probability measures on $\C P^{k-1}$. For $k=2$, this yields an instant two-line bound $\|u_1\wedge u_2\|_4^4 \ge \frac{8}{3m^2}$, saturated by the tetrahedral $\C^2$ SIC-POVM ($m=4$) and three mutually unbiased bases ($m=6$), together with a self-contained four-line Naimark parity obstruction ruling out saturation at $m=5$ on both $\Gr(2,\C^5)$ and its Hodge dual $\Gr(3,\C^5)$. Second, for $k=3$ we discover a five-line quantum-information proof of global extremality on all positive partial transpose (PPT) symmetric operators $M \in \Herm(\Sym^2(\C^3))$ with $\Tr_2(M)=3I_3$: expanding $|\det\nolimits^4|$ yields the exact cubic identity $\Phi_{\C}(M) = 81 - 9\Tr(M^2) + 2\Tr(M^3) + 2\Tr((M^{T_2})^3)$, and deflating the exact maximally entangled Bell eigenvector $M^{T_2}\ket{\Omega} = 3\ket{\Omega}$ produces the unconditional parabola $\Phi_{\C}(M) \ge \frac{243}{4} + \frac{5}{9}(S - \frac{27}{2})^2$ without Schur's lemma or Welch bounds. This proves $\|u_1\wedge u_2\wedge u_3\|_4^4 \ge \frac{81}{8m^3}$ and $H_2(\ket{\Psi_U}) \le \log_2(\frac{8m^3}{81})$, saturated over $\Z[\omega]$ by the Hesse SIC-POVM ($m=9$, $\frac{1}{72}$) and four complete MUBs ($m=12$, $\frac{3}{512}$), while obstructed below the Zauner threshold $m < 9$; at $m=6$, a Gaussian-integer phase-twisted cuboctahedron $U_{6,3}^{(i)}$ achieves $\frac{7}{128}$, strictly beating the real icosahedron $\frac{3}{50}$. Third, we compute the all-$k$ complex Beta moment $E_k^{\C}$, universal quadratic stability $c_2^{\C}(k)/E_k^{\C} = \frac{k+1}{2k^3}$, and strict linear divergence $C_k^{\C}/k! \sim k/e$, yielding unconditional non-complex-Hadamard separations on $\Lambda^2(\U(5))\subset\U(10)$ ($\frac{16}{15}>1$) and $\Lambda^3(\U(7))\subset\U(35)$ ($\frac{405}{392}>1$). Fourth, an exact complex coupled exterior-square trace identity proves $\|\Lambda^2(U)\|_4^4 \ge \frac{3}{2}(1-\frac{1}{m})$ for every complex Hadamard matrix, with equality iff $\sqrt{m}\,U^{\circ 2}$ is also complex Hadamard; the Quantum Fourier Transform achieves this global minimum at every odd order while oscillating upward to $\frac{3}{2}-\frac{1}{m}$ at every even order. All algebraic certificates are backed by an AST-pure zero-float verifier over $\Q(i)$ and $\Q(\omega)$ (16/16 checks), 36 standalone zero-import constructive Lean 4.36.0 theorems (0 \texttt{sorryAx}, 0 \texttt{Classical.choice}), and adversarial \texttt{pytest} verification.
+\end{abstract}
+
+\section{Introduction}
+
+Let $U \in \C^{m\times k}$ satisfy $U^\dagger U = I_k$, representing a $k$-dimensional subspace $W \in \Gr(k,\C^m)$ with orthonormal columns $u_1,\dots,u_k \in \C^m$. In many-body quantum physics, the exterior wedge product
+\begin{equation}\label{eq:slater}
+\ket{\Psi_U} \;=\; u_1 \wedge \dots \wedge u_k \;=\; \sum_{1 \le i_1 < \dots < i_k \le m} \det(U_{\{i_1,\dots,i_k\}})\,\ket{i_1 \dots i_k} \;\in\; \Lambda^k(\C^m)
+\end{equation}
+is a normalized $k$-fermion Slater determinant state across $m$ single-particle modes, whose computational-basis occupation probabilities are $p_I(U) = |\det(U_I)|^2$ ($\sum_{|I|=k} p_I(U) = 1$ by Cauchy--Binet). Its fourth-moment inverse participation ratio (IPR) and $2$-R\'enyi participation entropy are
+\begin{equation}\label{eq:ipr}
+\mathcal{I}_k(U) \;\coloneqq\; \|u_1 \wedge \dots \wedge u_k\|_4^4 \;=\; \sum_{|I|=k} |\det(U_I)|^4,
+\qquad
+H_2(\ket{\Psi_U}) \;=\; -\log_2 \mathcal{I}_k(U).
+\end{equation}
+More generally, for a full unitary matrix $U \in \U(m)$, its $k$-th exterior power $\Lambda^k(U) \in \U(\binom{m}{k})$ governs non-interacting $k$-fermion interferometry, and its matrix $\ell_4^4$ norm
+\begin{equation}\label{eq:lambda-k}
+\|\Lambda^k(U)\|_4^4 \;=\; \sum_{|I|=|J|=k} |\det(U_{I,J})|^4
+\end{equation}
+measures average output delocalization. Every $N\times N$ unitary matrix satisfies $\|V\|_4^4 \ge 1$, with equality if and only if $\sqrt{N}\,V$ is a \emph{complex Hadamard matrix} ($|V_{ab}| = N^{-1/2}$). A fundamental structural question in quantum information, frame theory, and convex geometry is: \emph{How delocalized can a $k$-fermion Slater determinant or a fermionic unitary $\Lambda^k(U)$ actually be, and which complex projective configurations achieve the absolute floor?}
+
+In the real setting $\Gr(k,\R^m)$ and $\Lambda^k(\mathrm{O}(m))$, a recent companion work~\cite{Eriksson2026Real} combined real $\SL(k,\R)$ John--Barthe whitening~\cite{Barthe1998} with an $\mathrm{SO}(3)$ Schur--Welch spectral-norm proof to establish the unconditional $k=3$ real Grassmannian bound $\|u_1\wedge u_2\wedge u_3\|_4^4 \ge \frac{324}{25m^3}$ (saturated by spherical $4$-designs such as the $D_4$ root system) and $\Theta(k^2)$ divergence of real exterior ceilings $C_k^{\R}/k! \sim k^2/(2e^2)$. Passing from $\R$ to $\C$ is not a routine scalar change: it unlocks an entirely different geometric and quantum-informational structure.
+
+\begin{enumerate}[leftmargin=*,itemsep=3pt]
+\item \textbf{Five-Line Quantum PPT / Bell-State Deflation ($k=3$):} In $\C^3$, the real Schur--Welch harmonic analysis on $H_4(\R^3)$ is completely unnecessary. Instead, the fourth-moment operator $M_4(\mu) = 9\,\E_\mu[(xx^\dagger)^{\otimes 2}]$ lies in the symmetric subspace $\Sym^2(\C^3)$ and satisfies the Peres positive partial transpose (PPT) criterion ($M^{T_2} \succeq 0$)~\cite{Peres1996}. We prove that for \emph{every} $M \in \Herm(\Sym^2(\C^3))$ with $\Tr_2(M) = 3I_3$, the determinant functional satisfies the exact cubic trace identity
+\begin{equation}\label{eq:intro-cubic}
+\Phi_{\C}(M) \;=\; 81 \;-\; 9\Tr(M^2) \;+\; 2\Tr(M^3) \;+\; 2\Tr\!\bigl((M^{T_2})^3\bigr),
+\end{equation}
+and the maximally entangled qutrit Bell state $\ket{\Omega} = \frac{1}{\sqrt{3}}\sum_{i=1}^3\ket{ii}$ is an \emph{exact universal eigenvector} $M^{T_2}\ket{\Omega} = 3\ket{\Omega}$. Deflating $N \coloneqq M^{T_2} - 3\ketbra{\Omega}{\Omega} \succeq 0$ and applying Cauchy--Schwarz to both $M$ and $N$ completes the square in two lines:
+\begin{equation}\label{eq:intro-parabola}
+\Phi_{\C}(M) \;\ge\; \frac{243}{4} \;+\; \frac{5}{9}\!\left(\Tr(M^2) - \frac{27}{2}\right)^{\!2} \;\ge\; \frac{243}{4}.
+\end{equation}
+This simultaneously establishes the unconditional complex Sylvester--Busemann $L^4$ theorem on $\C P^2$, the exact $3$-fermion Slater entropy ceiling $H_2(\ket{\Psi_U}) \le \log_2(\frac{8m^3}{81})$, and exact extremality on all (even non-separable!) PPT symmetric two-qutrit states.
+
+\item \textbf{SIC-POVMs, Complete MUBs, Zauner's Threshold $m=9$, and Gaussian Phase Twists:} Equality in Theorem~\ref{thm:ppt-bell} holds if and only if the rows form a complex projective $2$-design (tight frame of order $2$~\cite{Hoggar1982,Scott2006,Renes2004,Zauner2011}). Because complex projective $2$-designs in $\C^k$ require $m \ge k^2$, saturation is strictly impossible for $m \le 8$ and first occurs at the \emph{Hesse SIC-POVM} ($m=9$, IPR $\frac{1}{72}$, $H_2 = \log_2 72 \approx 6.1699$ bits) and the \emph{four complete mutually unbiased bases} in $\C^3$ ($m=12$, IPR $\frac{3}{512}$, $H_2 = \log_2(\frac{512}{3}) \approx 7.4150$ bits). At $m=6$, breaking the real symmetry $M^{T_2}=M$ via a single imaginary phase twist produces the Gaussian-integer cuboctahedron $U_{6,3}^{(i)} \in \Gr(3,\C^6)$ with exact IPR $\frac{7}{128} = 0.0546875$, strictly beating the real icosahedron $\frac{3}{50} = 0.06$.
+
+\item \textbf{Linear $\Theta(k)$ Non-Complex-Hadamard Divergence on $\Lambda^k(\U(m))$:} Across all $k \ge 1$, complex Beta factorization gives $E_k^{\C} = \frac{k!(k+1)!}{k^k(k+1)^k}$, universal quadratic stability $c_2^{\C}(k)/E_k^{\C} = \frac{k+1}{2k^3} > 0$, and strictly monotone asymptotic floors $C_k^{\C}/k! = (k+1)/(1+1/k)^k \sim k/e$. Unconditionally, $\Lambda^2(\U(m))$ is bounded away from all complex Hadamard matrices for every $m \ge 5$ ($\frac{16}{15} > 1$ in $\U(10)$), and $\Lambda^3(\U(m))$ is bounded away for every $m \ge 7$ ($\frac{405}{392} > 1$ in $\U(35)$).
+
+\item \textbf{Complex Coupled Exterior-Square Trace Identity \& Double-Hadamard QFT Parity Law:} For any $U \in \C^{m\times m}$, we prove an exact quartic trace identity showing that every complex Hadamard matrix $U = H_m^{\C}/\sqrt{m}$ satisfies
+\begin{equation}\label{eq:intro-qft}
+\|\Lambda^2(U)\|_4^4 \;=\; \frac{3}{2} - \frac{2}{m} + \frac{1}{2}\bigl\|U^{\circ 2}(U^{\circ 2})^\dagger\bigr\|_F^2 \;\ge\; \frac{3}{2}\!\left(1 - \frac{1}{m}\right),
+\end{equation}
+with equality if and only if the entrywise square $\sqrt{m}\,U^{\circ 2}$ is \emph{also} complex Hadamard. The Quantum Fourier Transform $F_m/\sqrt{m}$ satisfies this double-Hadamard condition at every odd $m$ (attaining the global minimum among all complex Hadamard matrices) and jumps upward to $\frac{3}{2} - \frac{1}{m}$ at every even $m$, producing a strict parity inversion $\|\Lambda^2(F_{2t+1}/\sqrt{2t+1})\|_4^4 < \|\Lambda^2(F_{2t}/\sqrt{2t})\|_4^4$ for all $t \ge 2$ while remaining a universal factor $\frac{9}{8}$ above the $\U(m)$ design floor $\frac{4}{3}(1-\frac{1}{m})$.
+\end{enumerate}
+
+\section{Complex \texorpdfstring{$\mathrm{SL}(k,\mathbb{C})$}{SL(k,C)} John--Barthe Whitening and the \texorpdfstring{$k=2$}{k=2} Bloch-Sphere Phase Transition}
+
+We denote by $\mathcal{P}_{\mathrm{iso}}(\C P^{k-1})$ the set of Borel probability measures $\mu$ on the unit sphere $S(\C^k) = \{x \in \C^k : \|x\|_2 = 1\}$ (identified modulo phase with $\C P^{k-1}$) satisfying the isotropy condition $\int x x^\dagger \, d\mu(x) = \frac{1}{k} I_k$. Throughout, for $U \in \C^{m\times k}$ with $U^\dagger U = I_k$, we denote the conjugate-transposed rows of $U$ as column vectors $r_1,\dots,r_m \in \C^k$, so that $U_{ij} = (r_i^\dagger)_j$ and $\sum_{i=1}^m r_i r_i^\dagger = U^T \overline{U} = I_k$ (equivalently $\sum_{i=1}^m \bar{r}_i \bar{r}_i^\dagger = U^\dagger U = I_k$).
+
+\begin{theorem}[Complex $\SL(k,\C)$ John--Barthe Whitening Reduction]\label{thm:complex-jb}
+For every $k \ge 1$, every $m \ge k$, and every $U \in \C^{m\times k}$ with $U^\dagger U = I_k$,
+\begin{equation}\label{eq:jb-bound}
+\|u_1 \wedge \dots \wedge u_k\|_4^4 \;\ge\; \frac{k^{2k}}{k!\,m^k} \inf_{\mu \in \mathcal{P}_{\mathrm{iso}}(\C P^{k-1})} \E_{\mu^{\otimes k}}\!\bigl[|\det(x_1,\dots,x_k)|^4\bigr],
+\end{equation}
+and the infimum is strictly positive: $\inf_{\mu \in \mathcal{P}_{\mathrm{iso}}(\C P^{k-1})} \E_{\mu^{\otimes k}}[|\det(x_1,\dots,x_k)|^4] \ge (k!/k^k)^2 > 0$. Equality holds in~\eqref{eq:jb-bound} if and only if $U$ has equinorm rows ($\|r_i\|_2^2 = k/m$ for all $i=1,\dots,m$) and the uniform row measure $\mu_U = \frac{1}{m}\sum_{i=1}^m \delta_{\hat{r}_i}$ ($\hat{r}_i = r_i/\|r_i\|_2$) minimizes $\E_{\mu^{\otimes k}}[|\det\nolimits^4|]$ over $\mathcal{P}_{\mathrm{iso}}(\C P^{k-1})$.
+\end{theorem}
+
+\begin{proof}
+Consider the smooth functional $F(A) \coloneqq \sum_{i=1}^m (r_i^\dagger A r_i)^2$ on the closed manifold $\mathcal{M}_k \coloneqq \{A \in \Herm^+(k) : \det(A) = 1\}$ of unimodular positive definite Hermitian matrices. We first verify coercivity of $F$ on $\mathcal{M}_k$: if $A \in \mathcal{M}_k$ has largest eigenvalue $\lambda_{\max}(A)$ with unit eigenvector $v \in \C^k$, then $\sum_{i=1}^m |r_i^\dagger v|^2 = v^\dagger(\sum_i r_i r_i^\dagger)v = 1$, whence $\max_i |r_i^\dagger v|^2 \ge 1/m$. Since $r_i^\dagger A r_i \ge \lambda_{\max}(A) |r_i^\dagger v|^2$, we obtain $F(A) \ge \lambda_{\max}(A)^2 / m^2 \to \infty$ as $\lambda_{\max}(A) \to \infty$. Because $\det(A) = 1$, every sublevel set $\{A \in \mathcal{M}_k : F(A) \le C\}$ is compact, so $F$ attains a global minimum at some $A_\star \in \mathcal{M}_k$.
+
+For any traceless Hermitian matrix $H \in \Herm_0(k)$, the curve $A(t) = A_\star^{1/2} e^{tH} A_\star^{1/2}$ lies in $\mathcal{M}_k$ with $A(0)=A_\star$ and $A'(0) = A_\star^{1/2} H A_\star^{1/2}$. Setting $z_i \coloneqq A_\star^{1/2} r_i \in \C^k$, stationarity $\frac{d}{dt}F(A(t))\big|_{t=0} = 0$ gives
+\begin{equation}\label{eq:jb-stat}
+\Tr\!\Bigl(H \sum_{i=1}^m \|z_i\|_2^2\, z_i z_i^\dagger\Bigr) \;=\; 0 \qquad \forall H \in \Herm_0(k).
+\end{equation}
+Hence $\sum_{i=1}^m \|z_i\|_2^2 z_i z_i^\dagger = c\,I_k$ for a scalar $c > 0$. Taking traces gives $k c = \sum_{i=1}^m \|z_i\|_2^4 = F(A_\star) > 0$. Let $I_+ \coloneqq \{i \in \{1,\dots,m\} : z_i \ne 0\}$ (note $|I_+| \ge k$ since $\operatorname{span}\{r_i\} = \C^k$ and $A_\star^{1/2}$ is invertible), set $x_i \coloneqq z_i / \|z_i\|_2 \in S(\C^k)$ and $w_i \coloneqq \|z_i\|_2^4 / F(A_\star)$ for $i \in I_+$, and define the probability measure $\mu_\star \coloneqq \sum_{i \in I_+} w_i \delta_{x_i}$. Equation~\eqref{eq:jb-stat} reads precisely $\sum_{i\in I_+} w_i x_i x_i^\dagger = \frac{1}{k} I_k$, so $\mu_\star \in \mathcal{P}_{\mathrm{iso}}(\C P^{k-1})$.
+
+Now apply the complex $\SL(k,\C)$ invariance $\det(z_{i_1},\dots,z_{i_k}) = \det(A_\star^{1/2})\det(r_{i_1},\dots,r_{i_k})$ with $|\det(A_\star^{1/2})| = 1$:
+\begin{align}
+\|u_1\wedge\dots\wedge u_k\|_4^4
+&= \frac{1}{k!} \sum_{i_1,\dots,i_k \in I_+} |\det(z_{i_1},\dots,z_{i_k})|^4 \nonumber\\
+&= \frac{F(A_\star)^k}{k!} \sum_{i_1,\dots,i_k \in I_+} w_{i_1}\cdots w_{i_k}\,|\det(x_{i_1},\dots,x_{i_k})|^4
+\;=\; \frac{F(A_\star)^k}{k!}\,\E_{\mu_\star^{\otimes k}}\!\bigl[|\det\nolimits^4|\bigr]. \label{eq:jb-exact}
+\end{align}
+By the AM--GM inequality and Cauchy--Schwarz,
+\begin{equation}\label{eq:jb-amgm}
+\sum_{i=1}^m \|z_i\|_2^2 \;=\; \Tr\!\Bigl(A_\star \sum_{i=1}^m r_i r_i^\dagger\Bigr) \;=\; \Tr(A_\star) \;\ge\; k\,(\det A_\star)^{1/k} \;=\; k,
+\end{equation}
+and therefore $F(A_\star) = \sum_{i=1}^m \|z_i\|_2^4 \ge \frac{1}{m}(\sum_{i=1}^m \|z_i\|_2^2)^2 \ge \frac{k^2}{m}$. Substituting into~\eqref{eq:jb-exact} yields~\eqref{eq:jb-bound}. Equality in~\eqref{eq:jb-amgm} forces $A_\star = I_k$, and equality in Cauchy--Schwarz forces $\|r_i\|_2^2 = k/m$ for all $i=1,\dots,m$ (so $I_+ = \{1,\dots,m\}$ and $\mu_\star = \mu_U$). Finally, for any $\mu \in \mathcal{P}_{\mathrm{iso}}(\C P^{k-1})$, Cauchy--Binet gives $\E_{\mu^{\otimes k}}[|\det(x_1,\dots,x_k)|^2] = k!\,\det(\frac{1}{k}I_k) = k!/k^k$, so Jensen's inequality guarantees $\E_{\mu^{\otimes k}}[|\det\nolimits^4|] \ge (k!/k^k)^2 > 0$.
+\end{proof}
+
+\begin{corollary}[Exact $k=2$ Law, Bloch-Sphere Designs, and Naimark Parity Obstruction at $m=5$]\label{cor:k2-bloch}
+For every $m \ge 2$ and every $U \in \Gr(2,\C^m)$,
+\begin{equation}\label{eq:k2-bound}
+\|u_1 \wedge u_2\|_4^4 \;\ge\; \frac{8}{3m^2}, \qquad H_2(\ket{\Psi_U}) \;\le\; \log_2\!\Bigl(\frac{3m^2}{8}\Bigr).
+\end{equation}
+Equality holds iff $U$ is equinorm and the Bloch vectors $b_i = \hat{r}_i^\dagger \vec{\sigma} \hat{r}_i \in S^2$ ($i=1,\dots,m$) form a spherical $2$-design on $S^2$. In particular:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item Equality is attained at $m=4$ by the tetrahedral $\C^2$ SIC-POVM ($\|u_1\wedge u_2\|_4^4 = \frac{1}{6}$) and at $m=6$ by the three complete MUBs in $\C^2$ ($\|u_1\wedge u_2\|_4^4 = \frac{2}{27}$).
+\item At $m=5$, no equinorm frame attains $\frac{8}{75}$: strict inequality holds on both $\Gr(2,\C^5)$ and its Hodge dual $\Gr(3,\C^5)$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For unit vectors $x,y \in S(\C^2)$, $|\det(x,y)|^2 = 1 - |\braket{x}{y}|^2$. Expanding and using isotropy $\E[xx^\dagger] = \frac{1}{2}I_2$ gives $\E[|\braket{x}{y}|^2] = \frac{1}{2}$ and, by the Welch / Hilbert--Schmidt bound on $\Sym^2(\C^2)$ ($\dim = 3$),
+\begin{equation}\label{eq:k2-welch}
+\E[|\braket{x}{y}|^4] \;=\; \Tr\!\bigl(\E[(xx^\dagger)^{\otimes 2}]^2\bigr) \;\ge\; \frac{(\Tr \E[(xx^\dagger)^{\otimes 2}])^2}{\dim \Sym^2(\C^2)} \;=\; \frac{1}{3},
+\end{equation}
+with equality iff $\E[(xx^\dagger)^{\otimes 2}] = \frac{1}{3}P_{\Sym^2(\C^2)}$. Hence $\E[|\det(x,y)|^4] = 1 - 2\cdot\frac{1}{2} + \E[|\braket{x}{y}|^4] \ge \frac{1}{3}$, and Theorem~\ref{thm:complex-jb} gives $\|u_1\wedge u_2\|_4^4 \ge \frac{2^4}{2!\,m^2}\cdot\frac{1}{3} = \frac{8}{3m^2}$. In Bloch coordinates $x x^\dagger = \frac{1}{2}(I_2 + b\cdot\vec{\sigma})$, $\E[|\braket{x}{y}|^4] = \frac{1}{4}\E[(1 + b\cdot b')^2] = \frac{1}{4}(1 + 2\|\E[b]\|^2 + \|\E[bb^T]\|_F^2) \ge \frac{1}{4}(1 + \frac{1}{3}) = \frac{1}{3}$, with equality iff $\E[b]=0$ and $\E[bb^T] = \frac{1}{3}I_3$, i.e., a spherical $2$-design on $S^2$.
+
+To prove~(ii) from first principles, suppose $b_1,\dots,b_5 \in S^2$ form a spherical $2$-design on $S^2$, and let $G \in \R^{5\times 5}$ be their Gram matrix ($G_{ij} = b_i\cdot b_j$, $G_{ii}=1$). Then $\sum_i b_i = 0$ implies $G\mathbf{1} = 0$, and $\sum_i b_i b_i^T = \frac{5}{3}I_3$ implies $G^2 = \frac{5}{3}G$ with $\operatorname{rank}(G) = 3$. Define the Naimark complement $P \coloneqq I_5 - \frac{3}{5}G - \frac{1}{5}J_5$, where $J_5 = \mathbf{1}\mathbf{1}^T$. Since $\frac{3}{5}G$ and $\frac{1}{5}J_5$ are orthogonal rank-$3$ and rank-$1$ projectors, $P$ is a rank-$1$ orthogonal projector: $P = v v^T$ for a unit vector $v \in \R^5$. Its diagonal entries are $v_i^2 = P_{ii} = 1 - \frac{3}{5} - \frac{1}{5} = \frac{1}{5}$, so $v_i = \varepsilon_i / \sqrt{5}$ with $\varepsilon_i \in \{-1,+1\}$. Yet $P\mathbf{1} = 0$ forces $\sum_{i=1}^5 \varepsilon_i = 0$, contradicting the fact that the sum of five odd integers is odd! Thus $\Gr(2,\C^5)$ cannot attain $\frac{8}{75}$, and by complex Hodge duality ($\|u_1\wedge u_2\|_4^4 = \|u_3\wedge u_4\wedge u_5\|_4^4$ for any completion $[U \mid U_\perp] \in \U(5)$), $\Gr(3,\C^5)$ has the exact same minimum strictly above $\frac{8}{75} > \frac{81}{1000}$.
+\end{proof}
+
+\section{Five-Line Partial-Transpose Bell Deflation for \texorpdfstring{$k=3$}{k=3}, Fermionic Slater Entropy, and SIC-POVMs}
+
+We now present our centerpiece theorem. Let $\Sym^2(\C^3) \subset \C^3 \otimes \C^3$ denote the $6$-dimensional symmetric subspace with orthogonal projector $P_{\Sym^2} = \frac{1}{2}(I_9 + F)$, where $F\ket{ij} = \ket{ji}$ is the swap operator. Let $T_2$ denote the partial transpose on the second qutrit: $(X^{T_2})_{ij,kl} = X_{il,kj}$. For any operator $M \in \Herm(\Sym^2(\C^3))$ (viewed on $\C^9$ with support in $\Sym^2(\C^3)$) satisfying the isotropic partial-trace constraint $\Tr_2(M) = 3 I_3$ (hence $\Tr(M) = 9$), define the cubic Levi-Civita determinant functional
+\begin{equation}\label{eq:phi-def}
+\Phi_{\C}(M) \;\coloneqq\; \sum_{\substack{i,j,k,a,b,c \\ i',j',k',a',b',c'}} \varepsilon_{ijk}\varepsilon_{i'j'k'}\varepsilon_{abc}\varepsilon_{a'b'c'}\, M_{ii',aa'}\, M_{jj',bb'}\, M_{kk',cc'}.
+\end{equation}
+Whenever $M = M_4(\mu) \coloneqq 9\,\E_\mu[(xx^\dagger)^{\otimes 2}]$ for an isotropic measure $\mu \in \mathcal{P}_{\mathrm{iso}}(\C P^2)$, expanding $|\det(x,y,z)|^4 = |\det(x,y,z)^2|^2$ immediately yields $\Phi_{\C}(M_4(\mu)) = 729\,\E_{\mu^{\otimes 3}}[|\det(x,y,z)|^4]$.
+
+\begin{theorem}[Quantum Partial-Transpose Bell Deflation on PPT Symmetric States]\label{thm:ppt-bell}
+Let $M \in \Herm(\Sym^2(\C^3))$ satisfy $\Tr_2(M) = 3 I_3$, and write $S \coloneqq \Tr(M^2)$ and $\ket{\Omega} \coloneqq \frac{1}{\sqrt{3}}\sum_{i=1}^3 \ket{ii}$. Then:
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=3pt]
+\item \textbf{(Exact Cubic Trace Identity)} On the entire affine subspace $\{M \in \Herm(\Sym^2(\C^3)) : \Tr_2(M) = 3 I_3\}$,
+\begin{equation}\label{eq:ppt-cubic}
+\Phi_{\C}(M) \;=\; 81 \;-\; 9\Tr(M^2) \;+\; 2\Tr(M^3) \;+\; 2\Tr\!\bigl((M^{T_2})^3\bigr).
+\end{equation}
+\item \textbf{(Universal Bell Eigenvector)} The maximally entangled state $\ket{\Omega}$ satisfies $M^{T_2}\ket{\Omega} = 3\ket{\Omega}$ identically. Consequently, the Bell-deflated operator $N \coloneqq M^{T_2} - 3\ketbra{\Omega}{\Omega}$ satisfies $N\ket{\Omega} = 0$, $\Tr(N) = 6$, $\Tr(N^2) = S - 9$, and $\Tr((M^{T_2})^3) = 27 + \Tr(N^3)$.
+\item \textbf{(Unconditional PPT Bell-Parabola Inequality)} If $M$ is positive partial transpose (PPT), i.e., $M \succeq 0$ and $M^{T_2} \succeq 0$ (which includes every separable state and every isotropic measure $M_4(\mu)$ on $\C P^2$), then $N \succeq 0$ and
+\begin{equation}\label{eq:bell-parabola}
+\Phi_{\C}(M) \;\ge\; \frac{243}{4} \;+\; \frac{5}{9}\!\left(S - \frac{27}{2}\right)^{\!2} \;=\; \frac{243}{4} \;+\; \frac{5}{9}\,\|M - M_{\mathrm{iso}}\|_F^4 \;\ge\; \frac{243}{4},
+\end{equation}
+where $M_{\mathrm{iso}} \coloneqq \frac{3}{2}P_{\Sym^2(\C^3)}$. Equality in $\Phi_{\C}(M) = \frac{243}{4}$ holds if and only if $M = M_{\mathrm{iso}}$. Moreover, both $M_{\mathrm{iso}}$ ($S = \frac{27}{2}$, $\Phi_{\C} = \frac{243}{4}$) and the standard orthonormal basis state $M_{\mathrm{std}} = 3\sum_{i=1}^3 \ketbra{ii}{ii}$ ($S = 27$, $\Phi_{\C} = 162$) saturate the entire Bell parabola~\eqref{eq:bell-parabola} with zero gap.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} First consider any finite real linear combination $M = 9\sum_\alpha c_\alpha \ketbra{x_\alpha\otimes x_\alpha}{x_\alpha\otimes x_\alpha}$ with unit vectors $x_\alpha \in S(\C^3)$ and real weights $c_\alpha \in \R$ (not necessarily nonnegative) satisfying $\sum_\alpha c_\alpha x_\alpha x_\alpha^\dagger = \frac{1}{3}I_3$ (hence $\sum_\alpha c_\alpha = 1$). Denote by $\E_c[\,\cdot\,]$ the trilinear sum $\sum_{\alpha,\beta,\gamma} c_\alpha c_\beta c_\gamma (\,\cdot\,)$, and write $a = \braket{x}{y}$, $b = \braket{y}{z}$, $c = \braket{z}{x}$, $t = abc$. By the $3\times 3$ Gram determinant formula,
+\begin{equation}\label{eq:gram3}
+|\det(x,y,z)|^2 \;=\; \det\!\begin{pmatrix} 1 & a & \bar{c} \\ \bar{a} & 1 & b \\ c & \bar{b} & 1 \end{pmatrix} \;=\; 1 - |a|^2 - |b|^2 - |c|^2 + t + \bar{t}.
+\end{equation}
+Squaring~\eqref{eq:gram3} and using isotropy $\sum_\alpha c_\alpha x_\alpha x_\alpha^\dagger = \frac{1}{3}I_3$ yields each contracted term in closed form:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\E_c[1] = 1$; $\E_c[-2(|a|^2+|b|^2+|c|^2)] = -6\cdot\frac{1}{3} = -2$; $\E_c[2(t+\bar{t})] = 4\cdot\frac{1}{9} = \frac{4}{9}$;
+\item $\E_c[|a|^4+|b|^4+|c|^4] = 3\cdot\frac{S}{81} = \frac{S}{27}$ (since $\Tr(M^2) = 81\,\E_c[|\braket{x}{y}|^4]$);
+\item $\E_c[2(|a|^2|b|^2+|b|^2|c|^2+|c|^2|a|^2)] = 6\cdot\frac{1}{9} = \frac{2}{3}$;
+\item $\E_c[-2(|a|^2+|b|^2+|c|^2)(t+\bar{t})] = -12\,\E_c[|a|^2 t] = -12\cdot\frac{1}{3}\,\E_c[|a|^4] = -\frac{4S}{81}$ (integrating out $z$ first via $\sum_\gamma c_\gamma z z^\dagger = \frac{1}{3}I_3$ gives $\E_c[|a|^2 abc] = \frac{1}{3}\E_c[|a|^4]$);
+\item $\E_c[t^2 + \bar{t}^2] = \frac{2}{729}\Tr(M^3)$ (since $M = 9\sum_\alpha c_\alpha \ketbra{x_\alpha^{\otimes 2}}{x_\alpha^{\otimes 2}} \implies \Tr(M^3) = 729\,\E_c[(abc)^2]$);
+\item $\E_c[2|t|^2] = 2\,\E_c[|a|^2|b|^2|c|^2] = \frac{2}{729}\Tr((M^{T_2})^3)$! Indeed, $(M^{T_2})_{ij,kl} = 9\sum_\alpha c_\alpha x_{\alpha,i}\bar{x}_{\alpha,j}\bar{x}_{\alpha,k}x_{\alpha,l}$, so
+\begin{equation}\label{eq:pt-cube}
+\Tr\!\bigl((M^{T_2})^3\bigr) \;=\; 729\sum_{\alpha,\beta,\gamma} c_\alpha c_\beta c_\gamma \, |\braket{x_\alpha}{x_\beta}|^2 |\braket{x_\beta}{x_\gamma}|^2 |\braket{x_\gamma}{x_\alpha}|^2 \;=\; 729\,\E_c[|t|^2].
+\end{equation}
+\end{itemize}
+Multiplying the sum by $729$ gives constant $729(1 - 2 + \frac{2}{3} + \frac{4}{9}) = 81$, $S$-coefficient $729(\frac{1}{27} - \frac{4}{81}) = -9$, and cubic terms $2\Tr(M^3) + 2\Tr((M^{T_2})^3)$, establishing~\eqref{eq:ppt-cubic} for all such $M$. Now note that the rank-$1$ projectors $\{\ketbra{x\otimes x}{x\otimes x} : x \in S(\C^3)\}$ span the real vector space $\Herm(\Sym^2(\C^3))$: if $A \in \Herm(\Sym^2(\C^3))$ satisfies $\bra{x\otimes x}A\ket{x\otimes x} = 0$ for all $x \in \C^3$, then the bihomogeneous polynomial $\sum A_{ij,kl} x_i x_j \bar{x}_k \bar{x}_l$ vanishes identically on $\C^3$, forcing $A = 0$ by polarization. Hence \emph{every} $M \in \Herm(\Sym^2(\C^3))$ with $\Tr_2(M) = 3I_3$ admits a finite real representation $M = 9\sum_\alpha c_\alpha \ketbra{x_\alpha^{\otimes 2}}{x_\alpha^{\otimes 2}}$ with $\sum_\alpha c_\alpha x_\alpha x_\alpha^\dagger = \frac{1}{3}I_3$, proving~\eqref{eq:ppt-cubic} on the entire affine subspace.
+
+\emph{Proof of~(2).} Using symmetry $M_{ik,kj} = M_{ik,jk}$ on $\Sym^2(\C^3)$ and $\Tr_2(M) = 3 I_3$,
+\begin{equation}\label{eq:bell-eig}
+(M^{T_2}\ket{\Omega})_{ij} = \frac{1}{\sqrt{3}}\sum_{k=1}^3 (M^{T_2})_{ij,kk} = \frac{1}{\sqrt{3}}\sum_{k=1}^3 M_{ik,kj} = \frac{1}{\sqrt{3}}\sum_{k=1}^3 M_{ik,jk} = \frac{1}{\sqrt{3}}(\Tr_2 M)_{ij} = 3\Omega_{ij}.
+\end{equation}
+Because $M^{T_2}$ is Hermitian and preserves $\C\ket{\Omega}$ with eigenvalue $3$, $N = M^{T_2} - 3\ketbra{\Omega}{\Omega}$ satisfies $N\ket{\Omega}=0$, $\Tr(N) = \Tr(M^{T_2}) - 3 = 6$, $\Tr(N^2) = \Tr((M^{T_2})^2) - 9 = S - 9$ (as $T_2$ preserves the Hilbert--Schmidt norm), and $\Tr((M^{T_2})^3) = 3^3 + \Tr(N^3) = 27 + \Tr(N^3)$.
+
+\emph{Proof of~(3).} Since $M \succeq 0$ ($\Tr M = 9$) and $M^{T_2} \succeq 0 \implies N \succeq 0$ ($\Tr N = 6$), Cauchy--Schwarz applied to the nonnegative eigenvalue vectors of $M$ and $N$ yields
+\begin{equation}\label{eq:double-cs}
+\Tr(M^3) \;\ge\; \frac{(\Tr M^2)^2}{\Tr M} \;=\; \frac{S^2}{9},
+\qquad
+\Tr(N^3) \;\ge\; \frac{(\Tr N^2)^2}{\Tr N} \;=\; \frac{(S-9)^2}{6}.
+\end{equation}
+Substituting~\eqref{eq:double-cs} and $\Tr((M^{T_2})^3) = 27 + \Tr(N^3)$ into~\eqref{eq:ppt-cubic} completes the square immediately:
+\begin{equation}\label{eq:sq-complete}
+\Phi_{\C}(M) \;\ge\; 81 - 9S + \frac{2}{9}S^2 + 54 + \frac{1}{3}(S-9)^2 \;=\; \frac{243}{4} + \frac{5}{9}\!\left(S - \frac{27}{2}\right)^{\!2} \;\ge\; \frac{243}{4}.
+\end{equation}
+Since $M_{\mathrm{iso}} = \frac{3}{2}P_{\Sym^2}$ satisfies $\Tr(M M_{\mathrm{iso}}) = \frac{3}{2}\Tr(M) = \frac{27}{2}$ and $\Tr(M_{\mathrm{iso}}^2) = 6\cdot\frac{9}{4} = \frac{27}{2}$, we have $\|M - M_{\mathrm{iso}}\|_F^2 = S - \frac{27}{2}$, giving the middle equality in~\eqref{eq:bell-parabola} and uniqueness of the minimizer $M = M_{\mathrm{iso}}$. Finally, $M_{\mathrm{iso}}$ has six equal eigenvalues $\frac{3}{2}$ and $N_{\mathrm{iso}} = \frac{3}{4}(I_9 - \ketbra{\Omega}{\Omega})$ has eight equal eigenvalues $\frac{3}{4}$ (saturating both bounds in~\eqref{eq:double-cs}), while $M_{\mathrm{std}} = 3\sum_{i=1}^3 \ketbra{ii}{ii} = M_{\mathrm{std}}^{T_2}$ has three equal nonzero eigenvalues $3$ and $N_{\mathrm{std}}$ has two equal nonzero eigenvalues $3$ (also saturating both bounds in~\eqref{eq:double-cs} at $S=27, \Phi_{\C} = 162$).
+\end{proof}
+
+\begin{remark}[Breaking Real Partial-Transpose Symmetry]
+Every real projective $2$-design (spherical $4$-design in $\R^3$, such as the six-vertex icosahedron) has $M_{\mathrm{ico}} = \frac{3}{5}(I_9 + F + 3\ketbra{\Omega}{\Omega})$, which is a \emph{fixed point} of partial transposition ($M_{\mathrm{ico}}^{T_2} = M_{\mathrm{ico}}$) with spectrum $(3, \frac{6}{5}^{\times 5})$, $S = \frac{81}{5} = 16.2$, and $\Phi_{\C}(M_{\mathrm{ico}}) = \frac{1944}{25} = 77.76$. Complex phase twists break $M^{T_2} = M$, allowing $S$ to drop all the way to $\frac{27}{2} = 13.5$.
+\end{remark}
+
+\begin{proposition}[$3$-Fermion Slater Entropy, SIC-POVMs, MUBs, and $U_{6,3}^{(i)}$]\label{prop:fermion-sic}
+\leavevmode
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item For every isotropic probability measure $\mu \in \mathcal{P}_{\mathrm{iso}}(\C P^2)$,
+\[
+\E_{\mu^{\otimes 3}}\!\bigl[|\det(x_1,x_2,x_3)|^4\bigr] \;\ge\; \frac{1}{12} + \frac{5}{6561}\,\|M_4(\mu) - M_{\mathrm{iso}}\|_F^4 \;\ge\; \frac{1}{12},
+\]
+with equality if and only if $\mu$ is a complex projective $2$-design on $\C P^2$.
+\item For every $m \ge 3$ and every $3$-fermion Slater determinant $\ket{\Psi_U}$ ($U \in \Gr(3,\C^m)$),
+\begin{equation}\label{eq:gr3-floor}
+\|u_1 \wedge u_2 \wedge u_3\|_4^4 \;\ge\; \frac{81}{8m^3}, \qquad H_2(\ket{\Psi_U}) \;\le\; \log_2\!\Bigl(\frac{8m^3}{81}\Bigr),
+\end{equation}
+with equality iff $U$ is equinorm and its normalized rows form a complex projective $2$-design in $\C^3$.
+\item \textbf{(Zauner Cardinality Threshold $m \ge 9$)} Equality in~\eqref{eq:gr3-floor} is strictly impossible for all $m \le 8$. It is attained exactly over the Eisenstein integers $\Z[\omega]$ ($\omega = e^{2\pi i/3}$) at $m=9$ by the \emph{Hesse SIC-POVM} ($\mathcal{I}_3 = \frac{1}{72}$, $H_2 = \log_2 72 \approx 6.1699$ bits) and at $m=12$ by the \emph{four complete MUBs} in $\C^3$ ($\mathcal{I}_3 = \frac{3}{512}$, $H_2 = \log_2(\frac{512}{3}) \approx 7.4150$ bits).
+\item \textbf{(Phase-Twisted Gaussian Cuboctahedron at $m=6$)} The orthonormal frame $U_{6,3}^{(i)} \in \Gr(3,\C^6)$ with rows $\frac{1}{2}\{(1,\pm 1,0), (1,0,\pm i), (0,1,\pm 1)\}$ satisfies
+\begin{equation}\label{eq:u63i}
+\mathcal{I}_3\!\bigl(U_{6,3}^{(i)}\bigr) \;=\; \frac{7}{128} \;=\; 0.0546875, \qquad H_2\!\bigl(\ket{\Psi_{U_{6,3}^{(i)}}}\bigr) \;=\; \log_2\!\Bigl(\frac{128}{7}\Bigr) \;\approx\; 4.1926\text{ bits},
+\end{equation}
+strictly beating the real icosahedron ($\frac{3}{50} = 0.06$, $H_2 \approx 4.0589$ bits) while remaining $\frac{1}{128}$ above the Zauner-obstructed PPT floor $\frac{81}{8\cdot 6^3} = \frac{3}{64} = \frac{6}{128}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Parts~(i)--(ii) follow directly by combining Theorem~\ref{thm:complex-jb} with Theorem~\ref{thm:ppt-bell} ($\frac{3^6}{3!\,m^3}\cdot\frac{243}{4\cdot 729} = \frac{81}{8m^3}$). For~(iii), any complex projective $2$-design in $\C^k$ requires $M_4(\mu) = \frac{k+1}{2}P_{\Sym^2(\C^k)}$ to have rank $\binom{k+1}{2}$ and span the $k^2$-dimensional space of traceless + scalar Hermitian matrices $\Herm(\C^k)$ via $\{x_i x_i^\dagger\}_{i=1}^m$, forcing $m \ge k^2 = 9$ (the Delsarte--Goethals--Seidel / Scott / Zauner lower bound~\cite{Hoggar1982,Scott2006}). Explicit verification over $\Q(\omega)$ confirms $U^\dagger U = I_3$, equinormality, and $M_4 = \frac{3}{2}P_{\Sym^2}$ for both the $9$-ray Hesse SIC-POVM $\frac{1}{\sqrt{6}}\{(0,1,-\omega^a), (-\omega^a,0,1), (1,-\omega^a,0)\}_{a=0,1,2}$ and the $12$-ray four complete MUBs in $\C^3$. For~(iv), direct arithmetic over $\Z[i]$ shows $(U_{6,3}^{(i)})^\dagger U_{6,3}^{(i)} = I_3$. Writing $U_{6,3}^{(i)} = \frac{1}{2} R$ with integer-Gaussian rows $R \in \Z[i]^{6\times 3}$, among its $\binom{6}{3}=20$ $3\times 3$ minors, the $12$ non-transversal minors (containing one opposite pair of rows) satisfy $|\det|^2 = 4$ ($|\det|^4 = 16$) and the $8$ transversal minors satisfy $|\det|^2 = 2$ ($|\det|^4 = 4$). Scaling by $(\frac{1}{2})^{12} = 1/4096$ yields $(12\cdot 16 + 8\cdot 4)/4096 = 224/4096 = 7/128$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_ppt_bell_phase_transition.png}
+\caption{\textbf{(a)} Rescaled $3$-fermion Slater IPR $m^3\|u_1\wedge u_2\wedge u_3\|_4^4$ across $m=3,\dots,12$, illustrating the Zauner obstruction region ($m < 9$), exact Hodge duals ($m=3,4$), Naimark obstruction ($m=5$, numerical BFGS optimum $0.107015 \implies m^3\mathcal{I}_3 \approx 13.38$), Gaussian cuboctahedron $U_{6,3}^{(i)}$ ($11.8125$) beating the real icosahedron ($12.96$), numerical BFGS minima at $m=7,8$, and exact saturation at the Hesse SIC-POVM ($m=9$) and four MUBs ($m=12$). \textbf{(b)} Exact PPT Bell-state deflation parabola $\Phi_{\C}(M) \ge \frac{243}{4} + \frac{5}{9}(S - \frac{27}{2})^2$ (Theorem~\ref{thm:ppt-bell}), simultaneously saturated by $M_{\mathrm{iso}}$ ($S=13.5$) and $M_{\mathrm{std}}$ ($S=27.0$).}
+\label{fig:ppt-bell}
+\end{figure}
+
+\section{All-\texorpdfstring{$k$}{k} Complex Beta Moments, Quadratic Stability, and Divergent \texorpdfstring{$\Theta(k)$}{Theta(k)} Non-Complex-Hadamard Ceilings}
+
+Let $\sigma_{\C}$ denote the unitarily invariant Haar probability measure on $S(\C^k)$. Because the fourth-moment complex projective $2$-design operator is $M_4^{\C}(\sigma_{\C}) = k^2 \E_{\sigma_{\C}}[(xx^\dagger)^{\otimes 2}] = \frac{2k}{k+1} P_{\Sym^2(\C^k)}$, the natural complex analogue of the real Grassmannian constants $E_k^{\R}, C_k^{\R}$ is governed by the complex Haar expectation $E_k^{\C} \coloneqq \E_{\sigma_{\C}^{\otimes k}}[|\det(x_1,\dots,x_k)|^4]$ and $C_k^{\C} \coloneqq \frac{k^{2k}}{k!} E_k^{\C}$.
+
+\begin{theorem}[All-$k$ Complex Beta Moments, Universal Stability, and Linear $\Theta(k)$ Divergence]\label{thm:all-k-complex}
+For every integer $k \ge 1$:
+\begin{enumerate}[label=(\arabic*),leftmargin=*,itemsep=3pt]
+\item \textbf{(Exact Complex Beta Moment)} Under independent Haar draws $x_1,\dots,x_k \sim \sigma_{\C}$,
+\begin{equation}\label{eq:ek-ck}
+E_k^{\C} \;=\; \frac{k!\,(k+1)!}{k^k\,(k+1)^k},
+\qquad
+C_k^{\C} \;=\; \frac{k^k\,(k+1)!}{(k+1)^k},
+\qquad
+\frac{C_k^{\C}}{k!} \;=\; \frac{k+1}{(1 + 1/k)^k}.
+\end{equation}
+\item \textbf{(Universal Positive Quadratic Stability)} For any isotropic measure $\mu \in \mathcal{P}_{\mathrm{iso}}(\C P^{k-1})$ with centered fourth-moment perturbation $H_{2,2} \coloneqq M_4^{\C}(\mu) - \frac{2k}{k+1}P_{\Sym^2(\C^k)} \in \Herm(\Sym^2(\C^k))$ ($\Tr_2 H_{2,2} = 0$), the exact multilinear expansion around $\sigma_{\C}$ has vanishing first variation, universal positive quadratic Hessian
+\begin{align}
+\E_{\mu^{\otimes k}}\!\bigl[|\det\nolimits^4|\bigr] &\;=\; E_k^{\C} \;+\; c_2^{\C}(k)\,\|H_{2,2}\|_F^2 \;+\; \sum_{r=3}^k k^{-2r}\,\Psi_r(H_{2,2}), \label{eq:c2-complex}\\
+\frac{c_2^{\C}(k)}{E_k^{\C}} &\;=\; \frac{k+1}{2k^3} \;>\; 0 \qquad (\forall k \ge 2), \nonumber
+\end{align}
+where $\Psi_r(H_{2,2})$ is a homogeneous polynomial of degree $r$ in $H_{2,2}$. Thus every complex projective $2$-design is a strict local minimizer of $\E_{\mu^{\otimes k}}[|\det\nolimits^4|]$ for all $k \ge 2$.
+\item \textbf{(Strict Monotonicity and Linear Divergence)} For every $k \ge 1$, the asymptotic exterior ceiling $C_k^{\C}/k!$ satisfies the exact one-line ratio
+\begin{equation}\label{eq:mono-complex}
+\frac{C_{k+1}^{\C}/(k+1)!}{C_k^{\C}/k!} \;=\; \left(1 + \frac{1}{k(k+2)}\right)^{\!k} \;>\; 1,
+\end{equation}
+and diverges linearly as $C_k^{\C}/k! = \frac{k}{e} + \frac{3}{2e} + O(k^{-1})$ (in contrast to the real quadratic divergence $C_k^{\R}/k! \sim \frac{k^2}{2e^2}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Proof of~(1).} By Gram--Schmidt orthogonalization of $x_1,\dots,x_k \sim \sigma_{\C}$, $|\det(x_1,\dots,x_k)|^2 = \prod_{r=1}^k D_r$, where $D_1 = 1$ deterministically and $D_2,\dots,D_k$ are independent with $D_r = \|P_{V_{r-1}^\perp} x_r\|_2^2$ for $V_{r-1} \coloneqq \operatorname{span}(x_1,\dots,x_{r-1})$. Since $x_r$ is Haar-distributed on $S(\C^k)$, $D_r \sim \mathrm{Beta}(k-r+1, r-1)$ (corresponding to $2(k-r+1)$ real Gaussian coordinates over $2k$). Since $\E[\mathrm{Beta}(\alpha,\beta)^2] = \frac{\alpha(\alpha+1)}{(\alpha+\beta)(\alpha+\beta+1)}$, for $r=1$ we have $\E[D_1^2] = 1 = \frac{k(k+1)}{k(k+1)}$ and for $2 \le r \le k$ we have $\E[D_r^2] = \frac{(k-r+1)(k-r+2)}{k(k+1)}$. Setting $j = k - r + 1$ yields
+\[
+E_k^{\C} \;=\; \prod_{j=1}^k \frac{j(j+1)}{k(k+1)} \;=\; \frac{k!\,(k+1)!}{k^k(k+1)^k},
+\]
+from which $C_k^{\C} = \frac{k^{2k}}{k!}E_k^{\C} = \frac{k^k(k+1)!}{(k+1)^k}$ follows immediately.
+
+\emph{Proof of~(2).} Write $\E_{\mu^{\otimes k}}[|\det\nolimits^4|] = \langle \mathcal{T}_k^{\C}, (k^{-2}M_4^{\C}(\mu))^{\otimes k}\rangle$, where $\mathcal{T}_k^{\C}$ is the $\U(k)$-invariant tensor representing $|\det(x_1,\dots,x_k)|^4$. Expanding $k^{-2}M_4^{\C}(\mu) = k^{-2}M_{\mathrm{iso}} + k^{-2}H_{2,2}$ yields a sum over $r = 0,1,\dots,k$ insertions of $k^{-2}H_{2,2}$. By $\U(k)$-invariance, the $r=1$ contraction of $k-1$ copies of $M_{\mathrm{iso}}$ against $\mathcal{T}_k^{\C}$ is a scalar multiple of $P_{\Sym^2(\C^k)}$, which is orthogonal to $H_{2,2}$ (since $\Tr H_{2,2} = 0$), so the linear term vanishes. For $r=2$, choosing $\binom{k}{2}$ pairs $(x_1,x_2)$ and averaging over the remaining $k-2$ Haar vectors $x_3,\dots,x_k$ leaves a $\U(k)$-invariant symmetric bilinear function of $(x_1,x_2)$ that depends only on $|\braket{x_1}{x_2}|^2$: by Gram--Schmidt ordering $(x_1,x_2)$ first,
+\[
+\E_{x_3,\dots,x_k \sim \sigma_{\C}}\!\bigl[|\det(x_1,\dots,x_k)|^4\bigr] \;=\; \frac{E_k^{\C}}{\E_{\sigma_{\C}^{\otimes 2}}[|\det(x_1,x_2)|^4]}\,(1 - |\braket{x_1}{x_2}|^2)^2.
+\]
+Here $|\braket{x_1}{x_2}|^2 \sim \mathrm{Beta}(1, k-1)$, so $\E[(1 - t)^2] = 1 - \frac{2}{k} + \frac{2}{k(k+1)} = \frac{k-1}{k+1}$. In $(1 - |\braket{x_1}{x_2}|^2)^2 = 1 - 2|\braket{x_1}{x_2}|^2 + |\braket{x_1}{x_2}|^4$, the constant and $|\braket{x_1}{x_2}|^2$ terms vanish against the traceless-partial-trace perturbation $H_{2,2}$ ($\Tr_2 H_{2,2} = 0$), leaving strictly the quartic contraction $k^{-4}\|H_{2,2}\|_F^2$ against $(k^{-2}H_{2,2})^{\otimes 2}$. Multiplying by $\binom{k}{2}$ gives
+\[
+\frac{c_2^{\C}(k)}{E_k^{\C}} \;=\; \binom{k}{2}\cdot\frac{k+1}{k-1}\cdot\frac{1}{k^4} \;=\; \frac{k+1}{2k^3} \;>\; 0.
+\]
+At $k=3$, $729\,c_2^{\C}(3) = 729\cdot\frac{1}{12}\cdot\frac{2}{27} = \frac{9}{2}$, matching the exact Hessian of $\Phi_{\C}(M_{\mathrm{iso}} + H_{2,2})$ at $H_{2,2}=0$!
+
+\emph{Proof of~(3).} Since $(k+1)^2 - k(k+2) = 1$,
+\[
+\frac{C_{k+1}^{\C}/(k+1)!}{C_k^{\C}/k!} \;=\; \frac{(k+2)\bigl(\frac{k+1}{k+2}\bigr)^{k+1}}{(k+1)\bigl(\frac{k}{k+1}\bigr)^k} \;=\; \frac{(k+1)^{2k}}{k^k(k+2)^k} \;=\; \left(1 + \frac{1}{k(k+2)}\right)^{\!k} \;>\; 1.
+\]
+As $k\to\infty$, $(1 + 1/k)^k = e(1 - \frac{1}{2k} + O(k^{-2}))$, so $(k+1)/(1+1/k)^k = \frac{k}{e} + \frac{3}{2e} + O(k^{-1})$.
+\end{proof}
+
+\begin{corollary}[Non-Complex-Hadamard Separations on $\Lambda^2(\U(m))$ and $\Lambda^3(\U(m))$]\label{cor:non-hadamard}
+For every $U \in \U(m)$:
+\begin{align}
+\|\Lambda^2(U)\|_4^4 &\;\ge\; \frac{4}{3}\!\left(1 - \frac{1}{m}\right) \qquad (\forall m \ge 2), \label{eq:lam2-floor}\\
+\|\Lambda^3(U)\|_4^4 &\;\ge\; \frac{27}{16}\!\left(1 - \frac{1}{m}\right)\!\left(1 - \frac{2}{m}\right) \qquad (\forall m \ge 3). \label{eq:lam3-floor}
+\end{align}
+Consequently, for every $m \ge 5$, $\Lambda^2(\U(m)) \subset \U(\binom{m}{2})$ is strictly bounded away from all complex Hadamard matrices (first crossing at $m=5$: $\|\Lambda^2(U)\|_4^4 \ge \frac{16}{15} > 1$ in $\U(10)$), and for every $m \ge 7$, $\Lambda^3(\U(m)) \subset \U(\binom{m}{3})$ is strictly bounded away from all complex Hadamard matrices (first crossing at $m=7$: $\|\Lambda^3(U)\|_4^4 \ge \frac{405}{392} > 1$ in $\U(35)$).
+\end{corollary}
+
+\begin{proof}
+Summing Corollary~\ref{cor:k2-bloch} and Proposition~\ref{prop:fermion-sic}(ii) over all $\binom{m}{k}$ $k$-column submatrices $U_J \in \Gr(k,\C^m)$ of $U \in \U(m)$ gives $\|\Lambda^k(U)\|_4^4 = \sum_{|J|=k} \mathcal{I}_k(U_J) \ge \binom{m}{k}\frac{C_k^{\C}}{m^k}$. Substituting $C_2^{\C} = \frac{8}{3}$ and $C_3^{\C} = \frac{81}{8}$ gives~\eqref{eq:lam2-floor} and~\eqref{eq:lam3-floor}. At $m=5$, $\frac{4}{3}\cdot\frac{4}{5} = \frac{16}{15} > 1$; at $m=7$, $\frac{27}{16}\cdot\frac{6}{7}\cdot\frac{5}{7} = \frac{405}{392} > 1$. Since every $N\times N$ complex Hadamard matrix $V/\sqrt{N}$ has $\|V/\sqrt{N}\|_4^4 = 1$, no element of $\Lambda^2(\U(m))$ ($m\ge 5$) or $\Lambda^3(\U(m))$ ($m\ge 7$) can be complex Hadamard.
+\end{proof}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact complex vs.\ real exterior design ceilings $C_k/k!$ ($k=1,\dots,6$) and universal quadratic stability $c_2^{\C}(k)/E_k^{\C} = (k+1)/(2k^3)$ (Theorem~\ref{thm:all-k-complex}).}
+\label{tab:ck-comparison}
+\begin{tabular}{ccccccc}
+\toprule
+$k$ & $E_k^{\C}$ & $C_k^{\C}$ & $C_k^{\C}/k!$ (exact) & $C_k^{\C}/k!$ & $C_k^{\R}/k!$~\cite{Eriksson2026Real} & $c_2^{\C}(k)/E_k^{\C}$ \\
+\midrule
+$1$ & $1$ & $1$ & $1$ & $1.0000$ & $1.0000$ & --- \\
+$2$ & $1/3$ & $8/3$ & $4/3$ & $1.3333$ & $1.5000$ & $3/16$ \\
+$3$ & $1/12$ & $81/8$ & $27/16$ & $1.6875$ & $2.1600$ & $2/27$ \\
+$4$ & $9/500$ & $6144/125$ & $256/125$ & $2.0480$ & $2.9630$ & $5/128$ \\
+$5$ & $4/1125$ & $15625/54$ & $3125/1296$ & $2.4113$ & $3.6621$ & $3/125$ \\
+$6$ & $100/151263$ & $33592320/16807$ & $46656/16807$ & $2.7760$ & $4.9834$ & $7/432$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_divergent_exterior_non_hadamard.png}
+\caption{\textbf{(a)} Strict real $\Theta(k^2)$ vs.\ complex $\Theta(k)$ divergence of the exterior design ceilings $C_k/k!$ across $k=1,\dots,10$ (Theorem~\ref{thm:all-k-complex}). \textbf{(b)} Unconditional non-complex-Hadamard lower bounds on $\Lambda^2(\U(m))$ and $\Lambda^3(\U(m))$ (Corollary~\ref{cor:non-hadamard}), highlighting the exact first separation thresholds at $m=5$ ($\frac{16}{15} > 1$ in $\U(10)$) and $m=7$ ($\frac{405}{392} > 1$ in $\U(35)$).}
+\label{fig:divergent-non-hadamard}
+\end{figure}
+
+\section{Complex Coupled Trace Identity and Double-Hadamard QFT Parity Optimality}
+
+In $\U(m)$, complex Hadamard matrices $U = H_m^{\C}/\sqrt{m}$~\cite{TadejZyczkowski2006} (including the Quantum Fourier Transform $(F_m)_{jk} = e^{2\pi i jk/m}$) achieve the absolute global minimum $\|U\|_4^4 = 1$ at $k=1$. How do they behave under the exterior square $\Lambda^2$? We uncover an exact algebraic identity holding for \emph{arbitrary} complex matrices that reveals a sharp double-Hadamard optimality principle and a surprising parity oscillation of the QFT.
+
+\begin{theorem}[Complex Coupled Exterior-Square Trace Identity]\label{thm:coupled-trace}
+For every matrix $U \in \C^{m\times m}$ (not necessarily unitary), letting $|U|^{\circ 2}$ and $U^{\circ 2}$ denote entrywise $|U_{ij}|^2$ and $U_{ij}^2$,
+\begin{equation}\label{eq:coupled-id}
+2\,\|\Lambda^2(U)\|_4^4 \;=\; \bigl(\|U\|_4^4\bigr)^2 \;-\; 4\operatorname{Re}\Tr\!\Bigl(\bigl((U \circ |U|^{\circ 2})U^\dagger\bigr)^2\Bigr) \;+\; 2\,\bigl\||U|^{\circ 2}(|U|^{\circ 2})^T\bigr\|_F^2 \;+\; \bigl\|U^{\circ 2}(U^{\circ 2})^\dagger\bigr\|_F^2.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For any two complex numbers $z = u + iv$ and $w = x + iy$, squaring $|z - w|^2 = |z|^2 + |w|^2 - 2\operatorname{Re}(z\bar{w})$ and applying the identity $2(\operatorname{Re}(z\bar{w}))^2 = |z|^2|w|^2 + \operatorname{Re}(z^2\bar{w}^2)$ yields the exact quartic orbit identity
+\begin{equation}\label{eq:quartic-orbit}
+|z - w|^4 \;=\; |z|^4 + |w|^4 \;-\; 4(|z|^2 + |w|^2)\operatorname{Re}(z\bar{w}) \;+\; 4|z|^2|w|^2 \;+\; 2\operatorname{Re}(z^2\bar{w}^2).
+\end{equation}
+Summing~\eqref{eq:quartic-orbit} over all ordered four-tuples $(i_1, i_2, j_1, j_2) \in \{1,\dots,m\}^4$ with $z = U_{i_1 j_1} U_{i_2 j_2}$ and $w = U_{i_1 j_2} U_{i_2 j_1}$ gives $4\,\|\Lambda^2(U)\|_4^4$ on the left-hand side (every unordered pair of distinct rows and columns appears $4$ times, and whenever $i_1=i_2$ or $j_1=j_2$, $z = w$ so $|z-w|^4 = 0$---mirroring the exact coefficient cancellation $1 + 1 - 8 + 4 + 2 = 0$). On the right-hand side:
+\begin{itemize}[leftmargin=*,itemsep=1pt]
+\item $\sum |z|^4 + \sum |w|^4 = 2\,(\sum_{i,j} |U_{ij}|^4)^2 = 2\,(\|U\|_4^4)^2$;
+\item $\sum (|z|^2 + |w|^2)\operatorname{Re}(z\bar{w}) = 2\operatorname{Re}\sum |U_{i_1 j_1}|^2 U_{i_1 j_1}\overline{U_{i_1 j_2}}\, |U_{i_2 j_2}|^2 U_{i_2 j_2}\overline{U_{i_2 j_1}} = 2\operatorname{Re}\Tr(((U\circ|U|^{\circ 2})U^\dagger)^2)$;
+\item $\sum 4|z|^2|w|^2 = 4\sum_{i_1,i_2}\bigl(\sum_j |U_{i_1 j}|^2 |U_{i_2 j}|^2\bigr)^2 = 4\,\||U|^{\circ 2}(|U|^{\circ 2})^T\|_F^2$;
+\item $\sum 2\operatorname{Re}(z^2\bar{w}^2) = 2\sum_{i_1,i_2}\bigl|\sum_j U_{i_1 j}^2 \overline{U_{i_2 j}}^2\bigr|^2 = 2\,\|U^{\circ 2}(U^{\circ 2})^\dagger\|_F^2$.
+\end{itemize}
+Dividing both sides by $2$ yields~\eqref{eq:coupled-id}.
+\end{proof}
+
+\begin{corollary}[Double-Hadamard Optimality and QFT Parity Oscillation]\label{cor:qft-parity}
+Let $U = H_m^{\C}/\sqrt{m} \in \U(m)$ be any complex Hadamard matrix ($|U_{ij}| = m^{-1/2}$). Then:
+\begin{enumerate}[label=(\roman*),leftmargin=*,itemsep=2pt]
+\item \textbf{(Universal Complex Hadamard Floor)}
+\begin{equation}\label{eq:ch-floor}
+\|\Lambda^2(U)\|_4^4 \;=\; \frac{3}{2} - \frac{2}{m} + \frac{1}{2}\bigl\|U^{\circ 2}(U^{\circ 2})^\dagger\bigr\|_F^2 \;\ge\; \frac{3}{2}\!\left(1 - \frac{1}{m}\right),
+\end{equation}
+with equality if and only if the entrywise square $\sqrt{m}\,U^{\circ 2}$ is also a complex Hadamard matrix ($U^{\circ 2}(U^{\circ 2})^\dagger = \frac{1}{m}I_m$). This complex Hadamard floor lies a universal factor $\frac{9}{8}$ above the $\U(m)$ design floor $\frac{4}{3}(1-\frac{1}{m})$, and a factor $\frac{3}{4}$ below every real Hadamard matrix ($2(1-\frac{1}{m})$).
+\item \textbf{(Exact QFT Parity Law)} For the $m\times m$ Quantum Fourier Transform $U = F_m/\sqrt{m}$,
+\begin{equation}\label{eq:qft-law}
+\bigl\|\Lambda^2(F_m/\sqrt{m})\bigr\|_4^4 \;=\; \begin{cases}
+\dfrac{3}{2}\!\left(1 - \dfrac{1}{m}\right), & m \text{ odd (global complex-Hadamard min.)}, \\[8pt]
+\dfrac{3}{2} - \dfrac{1}{m}, & m \text{ even}.
+\end{cases}
+\end{equation}
+Consequently, for every even $m = 2t \ge 4$, the QFT exhibits a strict non-monotone parity drop:
+\begin{equation}\label{eq:qft-drop}
+\bigl\|\Lambda^2(F_{2t+1}/\sqrt{2t+1})\bigr\|_4^4 \;<\; \bigl\|\Lambda^2(F_{2t}/\sqrt{2t})\bigr\|_4^4.
+\end{equation}
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+For any complex Hadamard matrix $U$ with $|U_{ij}|^2 = \frac{1}{m}$: $\|U\|_4^4 = 1$; $(U\circ|U|^{\circ 2})U^\dagger = \frac{1}{m} U U^\dagger = \frac{1}{m}I_m$, so $\Tr(((U\circ|U|^{\circ 2})U^\dagger)^2) = \frac{1}{m}$; and $|U|^{\circ 2}(|U|^{\circ 2})^T = \frac{1}{m}J_m$, so $\||U|^{\circ 2}(|U|^{\circ 2})^T\|_F^2 = 1$. Substituting into~\eqref{eq:coupled-id} yields $2\|\Lambda^2(U)\|_4^4 = 1 - \frac{4}{m} + 2 + \|U^{\circ 2}(U^{\circ 2})^\dagger\|_F^2$, proving the equality in~\eqref{eq:ch-floor}. Writing $C \coloneqq U^{\circ 2}(U^{\circ 2})^\dagger$, its diagonal entries are $C_{ii} = \sum_{j=1}^m |U_{ij}|^4 = \frac{1}{m}$, hence $\|C\|_F^2 = \sum_{i=1}^m C_{ii}^2 + \sum_{i\ne j}|C_{ij}|^2 \ge \frac{1}{m}$ with equality iff $C = \frac{1}{m}I_m$, i.e., $\sqrt{m}\,U^{\circ 2}$ is unitary (hence complex Hadamard). For any real Hadamard matrix, $U^{\circ 2} = \frac{1}{m}J_m$, so $\|C\|_F^2 = 1$ and $\|\Lambda^2(U)\|_4^4 = 2(1-\frac{1}{m})$.
+
+For the QFT $U = F_m/\sqrt{m}$, $C_{rs} = \frac{1}{m^2}\sum_{j=0}^{m-1} e^{2\pi i \cdot 2(r-s)j/m}$. When $m$ is odd, $\gcd(2,m)=1$, so $2(r-s) \equiv 0 \pmod{m} \iff r = s$, giving $C = \frac{1}{m}I_m$ and $\|C\|_F^2 = \frac{1}{m}$ (achieving the global minimum $\frac{3}{2}(1-\frac{1}{m})$). When $m = 2t$ is even, $2(r-s) \equiv 0 \pmod{m} \iff r - s \in \{0, t\}$, so every row of $C$ has exactly two entries equal to $\frac{1}{m}$ (at $s = r$ and $s = r + t \bmod m$) and all other entries $0$, giving $\|C\|_F^2 = 2m\cdot\frac{1}{m^2} = \frac{2}{m}$ and $\|\Lambda^2(F_m/\sqrt{m})\|_4^4 = \frac{3}{2} - \frac{1}{m}$. Finally, for $t \ge 2$,
+\[
+\left(\frac{3}{2} - \frac{1}{2t}\right) - \frac{3}{2}\!\left(1 - \frac{1}{2t+1}\right) \;=\; \frac{2t - 2}{4t(2t+1)} \;>\; 0,
+\]
+proving~\eqref{eq:qft-drop}.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig3_qft_parity_and_fermion_entropy.png}
+\caption{\textbf{(a)} Exact QFT exterior-square norm $\|\Lambda^2(F_m/\sqrt{m})\|_4^4$ ($m=2,\dots,12$, Corollary~\ref{cor:qft-parity}), showing odd-order global optimality among all complex Hadamard matrices, strict even-to-odd parity drops (e.g.\ $5/4 \to 6/5$), and the universal $\frac{9}{8}$ gap above the $\U(m)$ design floor. \textbf{(b)} Exact $3$-fermion Slater $2$-R\'enyi entropy ceiling $H_2(\ket{\Psi_U}) \le \log_2(\frac{8m^3}{81})$ compared with the combinatorial ceiling $\log_2\binom{m}{3}$ and achieved entropies for Hodge duals, $U_{6,3}^{(i)}$, real icosahedron, Hesse SIC-POVM, and four complete MUBs.}
+\label{fig:qft-entropy}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\small
+\caption{Exact QFT exterior-square values $\|\Lambda^2(F_m/\sqrt{m})\|_4^4$ vs.\ the $\U(m)$ design floor $\frac{4}{3}(1-\frac{1}{m})$ and real Hadamard $2(1-\frac{1}{m})$ ($m=3,\dots,8$).}
+\label{tab:qft-values}
+\setlength{\tabcolsep}{5.5pt}
+\begin{tabular}{ccccccc}
+\toprule
+$m$ & Parity & $\U(m)$ floor & C-Hadamard floor & QFT $\|\Lambda^2\|_4^4$ & Real Had. & Decimal \\
+\midrule
+$3$ & Odd  & $8/9$   & $1$     & $1$     & ---    & $1.0000$ \\
+$4$ & Even & $1$     & $9/8$   & $5/4$   & $3/2$  & $1.2500$ \\
+$5$ & Odd  & $16/15$ & $6/5$   & $6/5$   & ---    & $1.2000$ \\
+$6$ & Even & $10/9$  & $5/4$   & $4/3$   & ---    & $1.3333$ \\
+$7$ & Odd  & $8/7$   & $9/7$   & $9/7$   & ---    & $1.2857$ \\
+$8$ & Even & $7/6$   & $21/16$ & $11/8$  & $7/4$  & $1.3750$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Formal Verification and Reproducibility Architecture}
+
+Every algebraic identity, finite-field frame evaluation, and rational inequality in this paper is independently certified across three software layers in the companion MIT repository:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{Layer 1 (AST-Pure Exact Algebraic-Field Verifier):} The verifier \texttt{verify\_complex\_}\allowbreak\texttt{grassmannian\_ppt\_sic.py} runs 16 checks (\texttt{C01}--\texttt{C16}) using strictly \texttt{fractions.Fraction}, \texttt{int}, the exact Gaussian field $\Q(i)$, and the exact Eisenstein cyclotomic field $\Q(\omega)$ ($\omega^2+\omega+1=0$). Check \texttt{C01} parses its own AST to enforce zero floating-point literals, zero \texttt{float()}/\texttt{complex()} calls, and zero \texttt{ast.Div} operations. It verifies the Hesse SIC-POVM ($\frac{1}{72}$) and four MUBs ($\frac{3}{512}$) over $\Q(\omega)$, $U_{6,3}^{(i)}$ ($\frac{7}{128}$) and the coupled trace identity over $\Q(i)$, exact QFT values at $m=3,4,6$, and the exhaustive $m=5$ Naimark parity obstruction.
+\item \textbf{Layer 2 (Standalone Zero-Import Constructive Lean 4.36.0):} The module \texttt{lean/}\allowbreak\texttt{ComplexGrassmannianPPT.lean} proves 36 finite algebraic, polynomial-ring, rational, and combinatorial theorems (\texttt{t01}--\texttt{t36}) with zero imports, \texttt{-DwarningAsError=true}, zero \texttt{sorryAx}, and zero \texttt{Classical.choice} (audited via \texttt{\#print axioms} on every theorem). These formally certify the integer square-completion identity of Theorem~\ref{thm:ppt-bell} (\texttt{t02}--\texttt{t03}), the complex quartic orbit identity~\eqref{eq:quartic-orbit} (\texttt{t24}), the $m=5$ Naimark sign-sum impossibility (\texttt{t22}), the QFT parity inversion (\texttt{t29}), and all exact rational ceilings and separations. (Analytic steps such as manifold compactness in Theorem~\ref{thm:complex-jb}, continuous Gram--Schmidt Beta integration in Theorem~\ref{thm:all-k-complex}, and the continuum polarization step in Theorem~\ref{thm:ppt-bell} are proved directly in the manuscript text.)
+\item \textbf{Layer 3 (Adversarial \texttt{pytest} Suite):} The suite \texttt{tests/}\allowbreak\texttt{test\_adversarial.py} tests complex $\SL(k,\C)$ whitening on random frames, Theorem~\ref{thm:ppt-bell} on both random isotropic separable frames and generic \emph{non-separable} PPT symmetric operators in $\Herm(\Sym^2(\C^3))$, complex Hodge duality, Theorem~\ref{thm:coupled-trace} on arbitrary non-unitary matrices, the QFT parity law for $m=2,\dots,12$, all Table and Figure decimals, and Lean source integrity.
+\end{enumerate}
+
+\section{Open Problems}
+
+Our results naturally pose three sharp open problems at the interface of quantum information, convex geometry, and harmonic analysis:
+\begin{problem}[Global Complex Extremality for $k \ge 4$]\label{prob:k4}
+Theorem~\ref{thm:all-k-complex}(2) proves strict \emph{local} minimality of complex projective $2$-designs for $\E_{\mu^{\otimes k}}[|\det\nolimits^4|]$ for every $k \ge 2$, and Theorem~\ref{thm:ppt-bell} proves \emph{global} minimality at $k=3$ via partial-transpose Bell deflation. Does $\E_{\mu^{\otimes k}}[|\det\nolimits^4|] \ge E_k^{\C}$ hold globally over all $\mu \in \mathcal{P}_{\mathrm{iso}}(\C P^{k-1})$ for $k \ge 4$? In particular, does a multi-party PPT deflation on $\Sym^2(\C^k)$ extend Theorem~\ref{thm:ppt-bell} to $k=4$ (where the Zauner threshold is $m = 16$)?
+\end{problem}
+
+\begin{problem}[Non-PPT Entangled Symmetric States vs.\ the Bell Floor $\frac{243}{4}$]\label{prob:non-ppt}
+Theorem~\ref{thm:ppt-bell}(1) establishes the identity $\Phi_{\C}(M) = 81 - 9\Tr(M^2) + 2\Tr(M^3) + 2\Tr((M^{T_2})^3)$ for \emph{all} $M \in \Herm(\Sym^2(\C^3))$ with $\Tr_2(M) = 3 I_3$, while~(3) uses $M^{T_2} \succeq 0$ to lower-bound $\Tr(N^3)$. Can a positive semidefinite \emph{entangled} (non-PPT, $M \succeq 0$ with negative partial-transpose eigenvalues) operator $M \in \Herm(\Sym^2(\C^3))$ with $\Tr_2(M) = 3 I_3$ strictly violate $\Phi_{\C}(M) \ge \frac{243}{4}$? If so, $\Phi_{\C}(M) < \frac{243}{4}$ would define a novel nonlinear cubic entanglement witness on symmetric two-qutrit states.
+\end{problem}
+
+\begin{problem}[Exact Sub-Zauner Minimizers on $\Gr(3,\C^7)$, $\Gr(3,\C^8)$ and $\Lambda^3(F_m/\sqrt{m})$]\label{prob:sub-zauner}
+At $m=6$, the Gaussian cuboctahedron $U_{6,3}^{(i)}$ achieves $\frac{7}{128}$ (matching our multi-start BFGS global optimum to $12$ digits). Do algebraic closed-form minimizers exist for $\Gr(3,\C^7)$ (numerical optimum $\approx 0.032009$, $m^3\mathcal{I}_3 \approx 10.979$) and $\Gr(3,\C^8)$ (numerical optimum $\approx 0.020708$, $m^3\mathcal{I}_3 \approx 10.602$)? Furthermore, what is the exact closed-form arithmetic formula for $\|\Lambda^3(F_m/\sqrt{m})\|_4^4$ as a function of $\gcd(m,6)$, and when do complex Hadamard matrices minimize $\|\Lambda^3(U)\|_4^4$?
+\end{problem}
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}

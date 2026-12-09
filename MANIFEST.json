@@ -1,0 +1,88 @@
+{
+  "script": "verify_complex_grassmannian_ppt_sic.py",
+  "script_sha256": "c00278857a43036476ee5afffb7467d31fcc3b8858be1c3dc2ab58a706a9a09f",
+  "passed": 16,
+  "total": 16,
+  "checks": [
+    {
+      "id": "C01",
+      "status": "PASS",
+      "message": "AST purity: 0 violations (0 float, 0 complex, 0 ast.Div)"
+    },
+    {
+      "id": "C02",
+      "status": "PASS",
+      "message": "Exact PPT Gram identity (81, -9, +2, +2), Bell square completion 243/4 + (5/9)||H_22||^4, E_3^C=1/12, C_3^C=81/8"
+    },
+    {
+      "id": "C03",
+      "status": "PASS",
+      "message": "Exact Q(i) PPT check on U_{6,3}^{(i)}: Phi_C = 567/8 == formula 567/8, S=135/8, M^{T2}|Omega>=3|Omega>"
+    },
+    {
+      "id": "C04",
+      "status": "PASS",
+      "message": "Hesse SIC-POVM (m=9 in C^3) exact Q(omega) 2-design verified; ||u1^u2^u3||_4^4 = 1/72 == 1/72"
+    },
+    {
+      "id": "C05",
+      "status": "PASS",
+      "message": "4 complete MUBs in C^3 (m=12) exact Q(omega) 2-design verified; ||u1^u2^u3||_4^4 = 3/512 == 3/512"
+    },
+    {
+      "id": "C06",
+      "status": "PASS",
+      "message": "C^2 3 MUBs exact Q(i) -> 2/27 == 2/27; tetrahedral SIC-POVM (m=4) -> 1/6 == 1/6"
+    },
+    {
+      "id": "C07",
+      "status": "PASS",
+      "message": "U_{6,3}^{(i)} in Gr(3, C^6) exact Q(i): ||u1^u2^u3||_4^4 = 7/128 (strictly between 3/64 and real 3/50)"
+    },
+    {
+      "id": "C08",
+      "status": "PASS",
+      "message": "Complex E_k^C, C_k^C (k=1..6), and exact strict monotonicity ratio (1 + 1/(k(k+2)))^k > 1 verified"
+    },
+    {
+      "id": "C09",
+      "status": "PASS",
+      "message": "Universal complex quadratic stability c2^C(k)/E_k^C = (k+1)/(2k^3) verified k=2..10; k=3 gives 9/2"
+    },
+    {
+      "id": "C10",
+      "status": "PASS",
+      "message": "Lambda^2(U(5)) floor = 16/15 > 1 (U(10) sep.); Lambda^3(U(7)) floor = 405/392 > 1 (U(35) sep.)"
+    },
+    {
+      "id": "C11",
+      "status": "PASS",
+      "message": "Complex coupled trace identity exact in Q(i): lhs=28772 == rhs=28772"
+    },
+    {
+      "id": "C12",
+      "status": "PASS",
+      "message": "Exact algebraic QFT Lambda^2: m=3 (1), m=4 (5/4), m=6 (4/3) match odd/even law"
+    },
+    {
+      "id": "C13",
+      "status": "PASS",
+      "message": "Double-Hadamard excess ratio 9/8 over U(m) floor; strict QFT parity drop at every even m >= 4 verified"
+    },
+    {
+      "id": "C14",
+      "status": "PASS",
+      "message": "m=5 Bloch 2-design Naimark obstruction: P_ii=1/5, 0/32 sign vectors sum to 0"
+    },
+    {
+      "id": "C15",
+      "status": "PASS",
+      "message": "Complex Zauner DGS floor m >= k^2 {1: 1, 2: 4, 3: 9, 4: 16, 5: 25}; strict gaps at m=3,4,5 verified"
+    },
+    {
+      "id": "C16",
+      "status": "PASS",
+      "message": "Real Theta(k^2) design barrier strictly exceeds complex Theta(k) barrier for all k=2..6"
+    }
+  ]
+}

@@ -143,10 +143,14 @@ def make_fig2() -> None:
     ax1.plot(ks, asymp_c, ":", color="#0B5394", lw=1.1, alpha=0.7)
     ax1.axhline(1.0, color="#7F8C8D", ls="--", lw=1.1, label="Hadamard ceiling ($1.0$)")
 
-    ax1.annotate(r"$k=2$: $4/3$", (2, ck_c[1]), xytext=(1.6, 0.28), fontsize=7.6,
-                 color="#0B5394", arrowprops=dict(arrowstyle="->", lw=0.7, color="#0B5394"))
-    ax1.annotate(r"$k=3$: $27/16$", (3, ck_c[2]), xytext=(4.3, 0.32), fontsize=7.6,
-                 color="#0B5394", arrowprops=dict(arrowstyle="->", lw=0.7, color="#0B5394"))
+    ax1.annotate(r"$k=2$: $4/3$", (2, ck_c[1]), xytext=(1.35, 3.05), fontsize=7.8,
+                 color="#0B5394",
+                 bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.92),
+                 arrowprops=dict(arrowstyle="->", lw=0.75, color="#0B5394"))
+    ax1.annotate(r"$k=3$: $27/16$", (3, ck_c[2]), xytext=(4.4, 0.30), fontsize=7.8,
+                 color="#0B5394",
+                 bbox=dict(boxstyle="round,pad=0.18", fc="white", ec="none", alpha=0.92),
+                 arrowprops=dict(arrowstyle="->", lw=0.75, color="#0B5394"))
     ax1.annotate(r"$k=10$: $4.24$", (10, ck_c[-1]), xytext=(7.6, 4.95), fontsize=7.6,
                  color="#0B5394", arrowprops=dict(arrowstyle="->", lw=0.7, color="#0B5394"))
     ax1.annotate(r"$k=10$: $10.66$", (10, ck_r[-1]), xytext=(7.1, 10.1), fontsize=7.6,

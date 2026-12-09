@@ -505,12 +505,12 @@ theorem t19_lambda3_u7_non_hadamard :
   exact ⟨by omega, by omega, by omega, by omega, by omega⟩
 
 /-- Strict real-vs-complex asymptotic separation C_k^R / k! > C_k^C / k! for k = 2..6:
-    3/2 > 4/3, 54/25 > 27/16, 80/27 > 256/125, 1875/512 > 3125/1296, 5103/1024 > 46656/16807. -/
+    3/2 > 4/3, 54/25 > 27/16, 80/27 > 256/125, 9375/2401 > 3125/1296, 5103/1024 > 46656/16807. -/
 theorem t20_real_beats_complex_k2_to_k6 :
     4 * 2 < 3 * 3 ∧
     27 * 25 < 54 * 16 ∧
     256 * 27 < 80 * 125 ∧
-    3125 * 512 < 1875 * 1296 ∧
+    3125 * 2401 < 9375 * 1296 ∧
     46656 * 1024 < 5103 * 16807 := by
   exact ⟨by omega, by omega, by omega, by omega, by omega⟩
 

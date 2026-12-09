@@ -419,6 +419,17 @@ def test_manuscript_table_and_figure_decimals():
     assert f"{256/125:.4f}" == "2.0480"
     assert f"{3125/1296:.4f}" == "2.4113"
     assert f"{46656/16807:.4f}" == "2.7760"
+    # Verify real comparison column C_k^R / k! = k^k (k+1)(k+2) / (2 (k+2)^k) for k=1..6
+    expected_r = {
+        1: Fraction(1, 1), 2: Fraction(3, 2), 3: Fraction(54, 25),
+        4: Fraction(80, 27), 5: Fraction(9375, 2401), 6: Fraction(5103, 1024),
+    }
+    for k, r_ref in expected_r.items():
+        r_val = Fraction((k ** k) * (k + 1) * (k + 2), 2 * ((k + 2) ** k))
+        assert r_val == r_ref, f"C_{k}^R/k! mismatch: {r_val} vs {r_ref}"
+    assert f"{float(expected_r[4]):.4f}" == "2.9630"
+    assert f"{float(expected_r[5]):.4f}" == "3.9046"
+    assert f"{float(expected_r[6]):.4f}" == "4.9834"
     assert f"{16/15:.4f}" == "1.0667"
     assert f"{405/392:.4f}" == "1.0332"
 
